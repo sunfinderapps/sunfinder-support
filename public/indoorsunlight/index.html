@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indoor Sunlight: 3D Floor Plan — Support &amp; Guide</title>
+  <meta name="description" content="Official home and support page for Indoor Sunlight: 3D Floor Plan for iOS and Android. Import a floor plan to explore 3D sunlight, sun paths, seasonal heatmaps, and nearby building shadows." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://sunfinderapps.com/indoorsunlight/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sunfinderapps.com/indoorsunlight/" />
+  <meta property="og:title" content="Indoor Sunlight: 3D Floor Plan — Support &amp; Guide" />
+  <meta property="og:description" content="Transform your floor plan into an interactive 3D model to simulate real-world sunlight, shadows, and seasonal daylight heatmaps." />
+  <meta property="og:image" content="https://sunfinderapps.com/indoorsunlight/app-icon.png" />
+
+  <meta name="theme-color" content="#07160e" />
+  <link rel="icon" type="image/png" href="app-icon.png" />
+  <link rel="apple-touch-icon" href="app-icon.png" />
+
+  <style>
+    :root {
+      --bg: #07160e;
+      --surface: #0e2217;
+      --surface-elevated: #142f20;
+      --ink: #f7f4ec;
+      --muted: #a9bbb0;
+      --line: rgba(245, 222, 179, 0.12);
+      --accent: #f2b44c;
+      --accent-soft: rgba(242, 180, 76, 0.14);
+      --max-width: 960px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 50% 0%, #153824 0%, var(--bg) 55%);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: min(var(--max-width), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: rgba(7, 22, 14, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.95rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      text-align: center;
+    }
+
+    .hero-icon {
+      width: 104px;
+      height: 104px;
+      border-radius: 24px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(245, 222, 179, 0.14);
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4.5vw, 2.85rem);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      max-width: 640px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.12rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    /* Sections */
+    section {
+      padding: 40px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 1.6rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-lead {
+      margin: 0 0 28px;
+      color: var(--muted);
+    }
+
+    /* Grid Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      color: var(--ink);
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .audience-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 20px;
+      transition: background 0.15s ease;
+    }
+
+    details[open] {
+      background: var(--surface-elevated);
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1.02rem;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      color: var(--accent);
+      font-size: 1.3rem;
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    details p {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Support CTA */
+    .support-box {
+      background: linear-gradient(135deg, var(--surface-elevated) 0%, var(--surface) 100%);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .support-box h2 {
+      margin: 0;
+    }
+
+    .support-box p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 640px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #0b1910;
+      font-weight: 600;
+      padding: 11px 20px;
+      border-radius: 10px;
+      margin-top: 4px;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+      text-decoration: none;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 32px 0 48px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <img src="app-icon.png" alt="Indoor Sunlight app icon" />
+        <span>Indoor Sunlight</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#guide">How It Works</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Support</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <img class="hero-icon" src="app-icon.png" alt="Indoor Sunlight: 3D Floor Plan icon" />
+      <div><span class="badge">iOS &amp; Android</span></div>
+      <h1>Indoor Sunlight: 3D Floor Plan</h1>
+      <p class="subtitle">
+        See how sunlight moves through your space before you buy, rent, renovate, or rearrange. Transform any floor plan into an interactive 3D daylight simulator with seasonal heatmaps and surrounding building shadows.
+      </p>
+      <div class="pill-row">
+        <span class="pill">3D Floor Plan Import</span>
+        <span class="pill">Location-Based Sun Path</span>
+        <span class="pill">Daily &amp; Seasonal Heatmaps</span>
+        <span class="pill">Nearby Building Shadows</span>
+      </div>
+    </div>
+
+    <section id="features">
+      <h2>Key Features</h2>
+      <p class="section-lead">Take the guesswork out of natural light across every room and every season.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Import Floor Plans &amp; Explore in 3D</h3>
+          <p>
+            Import a photo, image, or PDF and convert it into an interactive 3D layout. Review and fine-tune walls, windows, doors, dimensions, and ceiling heights.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Location-Based Sun Path Simulation</h3>
+          <p>
+            Set your property's real-world location and compass orientation to see how the sun's angle and elevation change throughout the day and year.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Interactive Sunlight &amp; Shadows</h3>
+          <p>
+            Scrub through time and dates to watch direct sunlight enter your windows and sweep across floors and walls from sunrise to sunset.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Indoor Sunlight Heatmaps</h3>
+          <p>
+            Visualise how many hours of direct sunlight each part of your home receives with daily, seasonal, and yearly daylight exposure heatmaps.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Seasonal Sunlight &amp; Solstices</h3>
+          <p>
+            Compare spring, summer, autumn, and winter—including solstices and equinoxes—to understand year-round natural light before committing to a space.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Nearby Building Shadows</h3>
+          <p>
+            Factor in neighbouring buildings and your floor level to see how surrounding structures may block or filter sunlight reaching your windows.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="guide">
+      <h2>How It Works</h2>
+      <p class="section-lead">Go from a 2D floor plan to a full 3D sunlight analysis in minutes.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>1. Import a Floor Plan</h3>
+          <p>
+            Upload an image or PDF from your device, take a photo of a printed brochure, or start with the built-in interactive demo apartment.
+          </p>
+        </div>
+        <div class="card">
+          <h3>2. Review &amp; Calibrate</h3>
+          <p>
+            Inspect the detected walls, rooms, doors, and windows. Adjust scale, window dimensions, or ceiling height so the 3D model matches your space.
+          </p>
+        </div>
+        <div class="card">
+          <h3>3. Align Location &amp; Direction</h3>
+          <p>
+            Search your property address, align the floor plan on the map to set true north, and choose your floor level to include surrounding building shadows.
+          </p>
+        </div>
+        <div class="card">
+          <h3>4. Explore &amp; Share</h3>
+          <p>
+            Orbit in 3D, scrub across hours and seasons, switch to heatmap view, and save or share 3D sunlight snapshots with family, friends, or clients.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="audience">
+      <h2>Who It's For</h2>
+      <p class="section-lead">Built for anyone making decisions about natural light indoors.</p>
+      <div class="audience-list">
+        <div class="card">
+          <h3>Homebuyers &amp; Renters</h3>
+          <p>
+            Evaluate morning and afternoon sunlight in every room before signing a lease or making an offer.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Homeowners &amp; Renovators</h3>
+          <p>
+            Plan window placement, shading, furniture layouts, workspaces, and sunny spots for indoor plants.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Designers &amp; Architects</h3>
+          <p>
+            Quickly visualise indoor daylight patterns and share clear 3D sunlight snapshots with clients.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <p class="section-lead">Answers to common questions about imports, accuracy, subscriptions, and privacy.</p>
+
+      <div class="faq-list">
+        <details>
+          <summary>What floor plan formats can I import?</summary>
+          <p>
+            You can import standard image files (such as PNG and JPEG), photos taken directly with your camera, or PDF floor plans. Clear, high-contrast plans with visible walls, windows, and a north arrow or scale bar produce the best results.
+          </p>
+        </details>
+
+        <details>
+          <summary>How accurate is the sunlight and shadow simulation?</summary>
+          <p>
+            Solar angles are calculated from astronomical sun-position equations using your property's latitude, longitude, date, and local time zone. Accuracy of indoor shadows also depends on your floor plan's scale, compass orientation, ceiling/window heights, and available map data for nearby buildings.
+          </p>
+        </details>
+
+        <details>
+          <summary>How do nearby building shadows work?</summary>
+          <p>
+            When you align your floor plan on the map, Indoor Sunlight fetches nearby building footprints and height data from map datasets and combines them with your chosen floor level to simulate surrounding shadows. You can also toggle surrounding buildings on or off while exploring.
+          </p>
+        </details>
+
+        <details>
+          <summary>What is included for free vs. Premium?</summary>
+          <p>
+            You can explore the interactive sample apartment and try floor plan imports for free. An optional Premium subscription unlocks unlimited floor plan imports. Subscriptions are billed through Apple's App Store or Google Play and can be managed or cancelled anytime in your device's account settings.
+          </p>
+        </details>
+
+        <details>
+          <summary>How do I restore my Premium subscription?</summary>
+          <p>
+            Open <strong>Settings</strong> in the app and tap <strong>Restore Purchases</strong> (or tap <strong>Restore Purchases</strong> on the Premium screen) while signed in with the same Apple Account or Google Play account used for the original purchase.
+          </p>
+        </details>
+
+        <details>
+          <summary>Are my floor plan images stored on your servers?</summary>
+          <p>
+            No. When you import a floor plan, the file is sent over an encrypted connection solely to extract the 3D layout geometry and is not saved or retained on our servers. Your saved floor plans, edits, and heatmaps are stored locally on your device. See our <a href="privacy.html">Privacy Policy</a> for full details.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="support-box">
+        <h2>Need Help or Have Feedback?</h2>
+        <p>
+          Have a question about importing a floor plan, managing your subscription, or suggesting a new feature? Email us directly and we'll be glad to help.
+        </p>
+        <a class="btn" href="mailto:sunfinderapps@gmail.com?subject=Indoor%20Sunlight%20Support">
+          Email Support (sunfinderapps@gmail.com)
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span>&copy; 2026 Indoor Sunlight. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="mailto:sunfinderapps@gmail.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
